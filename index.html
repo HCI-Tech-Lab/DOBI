@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>DOBI: Dynamic Opportunistic Body Input for Hands-Free XR</title>
+<meta name="description" content="DOBI is a real-time XR interaction technique that redirects continuous UI control to whichever joint is free in the moment, using gaze targeting, a double-repetition trigger gesture, and runtime PCA-based axis extraction.">
+
+<!-- social preview -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="DOBI: Dynamic Opportunistic Body Input for Hands-Free XR">
+<meta property="og:description" content="An XR interaction technique that recruits whichever spare joint is free in the moment for continuous 1D control.">
+<meta property="og:image" content="static/images/teaser2.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DOBI: Dynamic Opportunistic Body Input for Hands-Free XR">
+<meta name="twitter:image" content="static/images/teaser2.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/index.css">
+</head>
+
+<body>
+
+<!-- ============================== NAV ============================== -->
+<div class="topbar">
+  <div class="wrap">
+    <a class="mark" href="#top">DOBI</a>
+    <nav>
+      <a href="#abstract">Abstract</a>
+      <a href="#elicitation">Elicitation Study</a>
+      <a href="#system">System</a>
+      <a href="#evaluation">Evaluation</a>
+      <a href="#bibtex">BibTeX</a>
+    </nav>
+  </div>
+</div>
+
+<!-- ============================== HERO ============================== -->
+<header id="top" class="hero-head">
+  <div class="wrap">
+
+    <h1 class="title">
+      <span class="acronym">DOBI</span>: Dynamic Opportunistic Body Input via
+      Spare Joint Recruitment for Hands-Free XR
+    </h1>
+
+    <div class="authors">
+      <a href="https://www.racheljk.me/" target="_blank" rel="noopener">Rachel Kim</a><sup>1</sup>,
+      <a href="https://www.xun-qian.com/" target="_blank" rel="noopener">Xun Qian</a><sup>2,&dagger;</sup>,
+      <a href="https://sanghoy.com/" target="_blank" rel="noopener">Sang Ho Yoon</a><sup>1,&dagger;</sup>
+    </div>
+
+    <div class="affils">
+      <sup>1</sup>KAIST &nbsp;&middot;&nbsp; <sup>2</sup>Google
+      &nbsp;&nbsp;(<sup>&dagger;</sup>Co-corresponding authors)
+    </div>
+
+    <div class="linkrow">
+      <a class="btn" href="static/pdfs/DOBI.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 384 512"><path d="M320 464c8.8 0 16-7.2 16-16V160H256c-17.7 0-32-14.3-32-32V48H64c-8.8 0-16 7.2-16 16V448c0 8.8 7.2 16 16 16H320zM0 64C0 28.7 28.7 0 64 0H229.5c17 0 33.3 6.7 45.3 18.7l90.5 90.5c12 12 18.7 28.3 18.7 45.3V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V64z"/></svg>
+        Paper
+      </a>
+
+      <a class="btn ghost" href="https://www.youtube.com/watch?v=n3Bup454n5s" target="_blank" rel="noopener">
+        <svg viewBox="0 0 576 512"><path d="M549.7 124.1c-6.3-23.7-24.8-42.3-48.3-48.6C458.8 64 288 64 288 64S117.2 64 74.6 75.5c-23.5 6.3-42 24.9-48.3 48.6C15 167.1 15 256.1 15 256.1s0 89 11.3 132c6.3 23.7 24.8 41.5 48.3 47.8C117.2 448 288 448 288 448s170.8 0 213.4-11.5c23.5-6.3 42-24.1 48.3-47.8C561 345.1 561 256.1 561 256.1s0-89-11.3-132zM232.1 337.6V174.6l142.7 81.5-142.7 81.5z"/></svg>
+        Video
+      </a>
+
+
+      <a class="btn ghost" href="https://doi.org/10.1145/3830398.3830670" target="_blank" rel="noopener">
+        <svg viewBox="0 0 640 512"><path d="M579.8 267.7c56.5-56.5 56.5-148 0-204.5c-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6c31.5 31.5 31.5 82.5 0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0c-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5 0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5c50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0c27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5 0L60.2 244.3z"/></svg>
+        DOI
+      </a>
+
+      <a class="btn ghost" href="#bibtex">
+        <svg viewBox="0 0 448 512"><path d="M96 96V320h64V96H96zM64 32h32 64 32V64 320v32H160 96 64V320 64 32zM288 96V320h64V96H288zm-32-64h32 64 32V64 320v32H352 288 256V320 64 32z"/></svg>
+        BibTeX
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ============================== TEASER ============================== -->
+<section class="teaser" style="border-top:none;">
+  <div class="wrap">
+    <figure class="plain">
+      <img src="static/images/teaser2.png"
+           alt="A user washing dishes looks at a control target, performs a brief elbow trigger gesture, controls it along the elbow's principal axis, and ends the interaction by holding still.">
+      <figcaption>
+        <b>DOBI in a hand-busy context.</b> While washing dishes, the user
+        (a) looks at a UI target and performs a brief trigger gesture with an
+        available spare-body movement (e.g., an elbow flick), (b) controls the
+        UI element through motion along that region's principal axis, and
+        (c) ends the interaction with steady-state motion (holding still).
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================== ABSTRACT ============================== -->
+<section id="abstract" class="tint">
+  <div class="wrap abstract">
+    <details class="fold">
+      <summary>
+        <h2 class="section-title">Abstract</h2>
+        <svg class="chevron" viewBox="0 0 448 512" aria-hidden="true"><path d="M201.4 374.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 306.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/></svg>
+      </summary>
+      <div class="fold-body">
+        <p>
+          Extended Reality (XR) systems are often most useful when users are engaged
+          in ongoing physical tasks, yet current interaction techniques still largely
+          assume the hands are available. We present <b>opportunistic body input</b>,
+          an interaction paradigm that redirects continuous XR control to whichever
+          available body region remains free in the moment.
+        </p>
+        <p>
+          To investigate how users naturally coordinate these spare-body movements,
+          we conducted an elicitation study across six hand-busy scenarios. We found
+          that while users' preferred spare body regions shift dynamically based on
+          physical constraints, the resulting spontaneous movements share a
+          consistent, low-dimensional kinematic structure organized around a dominant
+          principal axis.
+        </p>
+        <p>
+          Building on these findings, we present <b>DOBI</b> (Dynamic Opportunistic
+          Body Input), a real-time XR technique that uses gaze to target a UI element,
+          a brief trigger gesture to identify the recruited spare joint, and the
+          region's subsequent motion to drive continuous 1D control. A 1D Fitts' law
+          study establishes the baseline motor performance of this paradigm across
+          four distinct body regions, achieving throughputs up to 2.62&nbsp;bits/s
+          with an overall 5.0% error rate, and a dual-task usability study shows that
+          DOBI supports reliable, low-effort control (SUS&nbsp;=&nbsp;84.2) while
+          users remain engaged in realistic hand-busy activities.
+        </p>
+      </div>
+    </details>
+
+    <div class="video-embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/n3Bup454n5s?start=4"
+              title="DOBI: Dynamic Opportunistic Body Input via Spare Joint Recruitment for Hands-Free XR"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+              loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== IDEA / HOW IT WORKS ============================== -->
+<section id="idea">
+  <div class="wrap">
+    <h2 class="section-title">The Idea</h2>
+    <p class="section-lead">
+      When our hands are full, we already <span class="emph">improvise with other
+      body parts</span>. We nudge a door shut with a shoulder, or point at
+      something with a tilt of the head, without ever deciding to. We wanted to
+      bring that instinct to input, so that beyond the hands, any spare body part
+      and its motion could be recruited at the moment it was needed.
+      The idea follows
+      <a href="https://doi.org/10.1145/1450579.1450625" target="_blank" rel="noopener">opportunistic
+      controls</a> in tangible interaction, which repurpose whatever the
+      environment already offers; in the same way, we look for what the body
+      itself leaves free. To make that work, DOBI fixes no body part in advance
+      and calibrates nothing ahead of time.
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <span class="n">1</span>
+        <h4>Trigger</h4>
+        <p>The user looks at a control target and double-repeats a gesture with
+        any spare joint. The same gesture signals intent and picks the joint.</p>
+      </div>
+      <div class="step">
+        <span class="n">2</span>
+        <h4>Control</h4>
+        <p>A mirrored skeleton shows the recruited limb and how far it can move.
+        Moving that joint drives the control target; dwelling discards an
+        accidental trigger.</p>
+      </div>
+      <div class="step">
+        <span class="n">3</span>
+        <h4>Release</h4>
+        <p>The user simply stops moving. Holding still briefly commits the value
+        and disengages control, and the user goes back to the task.</p>
+      </div>
+    </div>
+
+    <figure class="wide plain">
+      <img src="static/images/system-walkthrough.png"
+           alt="Three-stage system walkthrough: trigger detection from a spare joint, control execution or discard with a mirrored skeleton, and dwell-based release.">
+    </figure>
+  </div>
+</section>
+
+<!-- ============================== ELICITATION STUDY ============================== -->
+<section id="elicitation" class="tint">
+  <div class="wrap">
+    <h2 class="section-title">Design Elicitation Study</h2>
+    <p class="section-lead">
+      Twelve experienced XR users physically enacted six everyday hand-busy
+      scenarios &mdash; cooking, cleaning, repairing, washing hands, walking, and
+      sitting &mdash; and improvised spare-body movements for continuous control,
+      yielding <b>437 free-form input designs</b> (426 with valid kinematic
+      recordings).
+    </p>
+
+    <figure>
+      <img src="static/images/elicitation-study.png"
+           alt="Elicitation study apparatus with six hands-busy scenarios, and the three-step procedure of think-aloud exploration, kinematic recording, and survey and interview.">
+      <figcaption>
+        <b>Study design.</b> (A) Tracking apparatus and six everyday hand-busy
+        scenarios. (B) Three-step procedure: think-aloud exploration, kinematic
+        recording across five intended control levels, then survey and interview.
+      </figcaption>
+    </figure>
+
+    <h3 class="sub">What we found</h3>
+
+    <div class="two-col text-wide">
+      <div>
+        <div class="finding">
+          <h4><span class="tag">F1</span>Preferred input region varies by scenario.</h4>
+          <p>Even the globally highest-rated region (right wrist, <i>M</i>&nbsp;=&nbsp;4.78)
+          ranked first in only two of six scenarios, dropping substantially in the
+          others. The top-rated region changed with the task (Friedman tests, all
+          <i>p</i>&nbsp;&lt;&nbsp;.01) &mdash; so no single region should be fixed at
+          design time. The <em>user</em>, not the system, must initiate which region
+          to use.</p>
+        </div>
+        <p class="quote">
+          &ldquo;Wrist rotation feels easier, but when my hands are wet, using my
+          elbow feels more intuitive.&rdquo;
+          <cite>&mdash; P3</cite>
+        </p>
+      </div>
+      <figure>
+        <img src="static/images/preference-heatmap.png"
+             alt="Heatmap of mean intuitiveness ratings for seven upper-body regions across six activity scenarios.">
+        <figcaption>
+          Mean intuitiveness ratings (7-point Likert) for seven upper-body regions
+          across six activity scenarios.
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="two-col text-wide">
+      <div>
+        <div class="finding">
+          <h4><span class="tag">F2</span>Elicited movements collapse into a few articulation families.</h4>
+          <p>Although participants were free to devise any movement, their designs
+          clustered into <b>11 recurring articulations</b>. Participants varied widely
+          in <em>which</em> region they recruited, but not in <em>how</em> they moved a
+          given region once selected &mdash; each region's anatomy admits only a small
+          number of natural, controllable motions. The system therefore does not
+          require open-ended motion recognition.</p>
+        </div>
+      </div>
+      <figure>
+        <img src="static/images/elicited-movements.png"
+             alt="Representative articulation families elicited across upper-body regions, with arrows indicating dominant rotational and translational motion.">
+        <figcaption>
+          Representative articulation families elicited across upper-body regions.
+          Blue arrows indicate dominant rotational motion; green arrows indicate
+          dominant translational displacement.
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="two-col text-wide">
+      <div>
+        <div class="finding">
+          <h4><span class="tag">F3</span>User-designed movements are well approximated by a dominant 1D axis.</h4>
+          <p>Modelling each joint as a 6D vector (log-map rotation + position delta)
+          and applying PCA over the recruited kinematic subtree, the elicited movements
+          concentrate variance on a single component (&eta;<sub>1</sub>: median
+          97.6%, IQR 95.0&ndash;98.9%), follow straight trajectories in pose space
+          (median <i>S</i>&nbsp;=&nbsp;0.95), and maintain proportionality between
+          intended and projected control levels (median
+          <i>R</i><sup>2</sup>&nbsp;=&nbsp;0.98). Unlike prior PCA-based body control,
+          no dedicated calibration session is needed &mdash; the 1D structure emerges
+          spontaneously from the user's self-chosen movement.</p>
+        </div>
+      </div>
+      <figure>
+        <img src="static/images/kinematic-analysis.png"
+             alt="Pose vectors extracted from a recruited kinematic subtree across five control levels, projected onto their first principal component to reveal a linear 1D trajectory.">
+        <figcaption>
+          <b>Pose linearization.</b> (A) Pose vectors are extracted exclusively from
+          the recruited kinematic subtree across five intended control levels
+          (&minus;2 to +2). (B) Projecting these multi-joint poses onto their first
+          principal component reveals a highly linear 1D trajectory.
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="finding">
+      <h4><span class="tag">F4</span>Movement range is volatile; polarity is consistent.</h4>
+      <p>Wrist movements produced the largest median PC1 span (1.09), more than
+      double that of head movements (0.45), with substantial variation across users
+      and contexts. Agreement on <em>direction</em>, however, was near-universal
+      (Head 94%, Shoulder 97%, Elbow 95%, Wrist 92%). DOBI therefore calibrates
+      gain dynamically per activation while assigning polarity implicitly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SYSTEM ============================== -->
+<section id="system">
+  <div class="wrap">
+    <h2 class="section-title">The DOBI System</h2>
+    <p class="section-lead">
+      DOBI turns a brief trigger gesture into a full control mapping. The same
+      motion that signals intent also serves as a &ldquo;kinematic preview&rdquo;
+      that supplies the spatial data needed to extract the control axis and
+      calibrate gain &mdash; so there is no separate setup phase.
+    </p>
+
+    <figure class="wide">
+      <img src="static/images/system-pipeline3.png"
+           alt="The DOBI pipeline: an ST-GCN monitors a 1.5 second window of skeletal data to detect a trigger and identify the root joint, then the kinematic subtree is projected onto PC1 to drive UI activation functions.">
+      <figcaption>
+        <b>The DOBI interaction pipeline.</b> (A) An ST-GCN continuously monitors
+        a 1.5&nbsp;s window of upper-body skeletal data to detect a trigger and
+        identify the active root joint. The system then extracts the kinematic
+        subtree, projecting its motion onto PC1 to drive continuous UI activation
+        functions. (B) Dynamic gain calibration: by analyzing temporal peaks within
+        the trigger window and projecting the isolated motion chain onto PC1, the
+        system extracts the user's intended spatial control range.
+      </figcaption>
+    </figure>
+
+    <div class="two-col text-wide">
+      <div>
+        <h3 class="sub">Trigger detection</h3>
+        <p>
+          Borrowing the familiar double-click metaphor, the trigger is a quick
+          <b>double-repetition movement</b> &mdash; a double wrist flick, a double
+          shoulder shrug &mdash; a universal temporal signature that applies to any
+          joint and is distinguishable from incidental task motion. We collected
+          <b>3,916 samples</b> from 12 participants, with negative samples drawn from
+          participants actually performing the hand-busy tasks rather than prompted
+          non-trigger motions.
+        </p>
+        <p>
+          Double-repetition gestures averaged 1.06&nbsp;s (95th percentile
+          1.52&nbsp;s), motivating a fixed 1.5&nbsp;s rolling detection window. A
+          lightweight <b>ST-GCN</b> (0.51M parameters &mdash; far smaller than the
+          original 3.1M architecture) with parallel detection and root-joint
+          identification heads achieved <b>98.5% binary detection accuracy</b> with a
+          1.6% false positive rate, and <b>95.9% root joint identification</b> across
+          8 classes.
+        </p>
+      </div>
+      <figure>
+        <img src="static/images/model-peformance.png"
+             alt="Confusion matrices for binary trigger detection and multi-class root joint identification on the held-out test set.">
+        <figcaption>
+          Model performance on the held-out test set. (A) Binary trigger detection.
+          (B) Multi-class root joint identification. Rare misclassifications occurred
+          exclusively between anatomically adjacent, functionally linked joints.
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub">Motion-to-control mapping</h3>
+    <p>
+      Peak analysis isolates the two repetitions within the detected window. The
+      identified root joint defines a <b>kinematic subtree</b> (root plus all
+      distal joints), suppressing background noise from the ongoing physical task.
+      Pose-linearized PCA over those frames yields the 1D motion axis.
+    </p>
+    <p>
+      Two quality gates then filter the gesture: a <b>linearity gate</b>
+      (&eta;<sub>1</sub>&nbsp;&ge;&nbsp;0.75) requiring the motion be genuinely
+      one-dimensional, and a <b>range gate</b> (&rho;&nbsp;&ge;&nbsp;0.15) filtering
+      out unintentional micro-twitches. The span observed during the trigger sets
+      the input gain; all subsequent motion along the axis maps directly into
+      continuous scalar values, which different <b>activation functions</b> then
+      interpret as proportional, rate-controlled, step-based, or threshold control.
+    </p>
+  </div>
+</section>
+
+<!-- ============================== EVALUATION ============================== -->
+<section id="evaluation" class="tint">
+  <div class="wrap">
+    <h2 class="section-title">Evaluation</h2>
+    <p class="section-lead">
+      Two complementary studies: a controlled 1D Fitts' law study establishing
+      baseline motor performance, and a dual-task usability study testing whether
+      DOBI holds up while users are genuinely busy.
+    </p>
+
+    <div class="two-col">
+      <!-- Fitts -->
+      <div>
+        <h4 class="col-head">1D Fitts' Law Study</h4>
+        <p class="col-sub">N = 14 &middot; 4,200 trials</p>
+        <p>
+          Participants performed an ISO&nbsp;9241-9 reciprocal tapping task mapped to
+          a normalized virtual slider, crossing four spare-body movements (Shoulder,
+          Arm, Elbow, Wrist) with five indices of difficulty.
+        </p>
+        <p>
+          All four regions produced linear models
+          (<i>R</i><sup>2</sup>&nbsp;=&nbsp;0.74&ndash;0.97), confirming that DOBI's
+          PCA-based mapping yields proportional 1D control consistent with standard
+          human motor behavior. Throughput averaged 2.23&nbsp;bits/s at a 5.0% error
+          rate &mdash; comparable to prior hands-free XR baselines, while leaving the
+          hands free for the primary task.
+        </p>
+
+        <div class="table-scroll">
+          <table class="data">
+            <caption>
+              Mean (SD) by input condition. Distal regions significantly
+              outperformed proximal ones on throughput; error rate did not differ
+              significantly.
+            </caption>
+            <thead>
+              <tr><th>Condition</th><th>TP (bits/s)</th><th>Error (%)</th><th>MT (ms)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Arm</td>      <td>1.96 (0.32)</td><td>5.8 (4.3)</td><td>1300 (167)</td></tr>
+              <tr><td>Shoulder</td> <td>1.85 (0.48)</td><td>5.7 (3.4)</td><td>1435 (296)</td></tr>
+              <tr><td>Elbow</td>    <td>2.40 (0.70)</td><td>5.5 (3.5)</td><td>1224 (250)</td></tr>
+              <tr class="best"><td>Wrist</td><td>2.62 (0.40)</td><td>3.2 (2.7)</td><td>1138 (163)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure>
+          <img src="static/images/fitts-law-result.png"
+               alt="Fitts' law regression models for each of the four input conditions, plotting mean movement time against effective index of difficulty.">
+          <figcaption>
+            Fitts' law regression models per input condition. Each point is the mean
+            <i>MT</i> at a given <i>ID<sub>e</sub></i>, averaged across participants.
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Usability -->
+      <div>
+        <h4 class="col-head">Dual-Task Usability Study</h4>
+        <p class="col-sub">N = 6 &middot; 186 trigger attempts</p>
+        <p>
+          Participants used DOBI on four ambient XR widgets (video, music, weather,
+          maps) while carrying out three hand-busy primary tasks &mdash; cooking,
+          carrying boxes, and walking.
+        </p>
+        <p>
+          Of 186 trigger attempts, 173 (93.0%) succeeded, 2 (1.1%) were false
+          positives, and 11 (6.0%) were true triggers whose mapping was
+          unsatisfactory and required a re-trigger. Participants rated the system
+          highly usable (<b>SUS&nbsp;=&nbsp;84.2</b>, SD&nbsp;=&nbsp;5.2), well above
+          the conventional 68 threshold, with Likert ratings highest for interaction
+          responsiveness (<i>M</i>&nbsp;=&nbsp;6.3), ease of operation (6.2), and
+          task-flow preservation (6.2).
+        </p>
+
+        <p class="quote">
+          &ldquo;I instinctively selected the movement with the least torque.&rdquo;
+          <cite>&mdash; P6</cite>
+        </p>
+        <p class="quote">
+          &ldquo;I can control without looking, after the trigger.&rdquo;
+          <cite>&mdash; P3</cite>
+        </p>
+
+        <figure>
+          <img src="static/images/usability-likert.png"
+               alt="Per-item Likert ratings from the dual-task usability study with six participants.">
+          <figcaption>
+            Per-item Likert ratings from the dual-task usability study
+            (<i>N</i> = 6).
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== BIBTEX ============================== -->
+<section id="bibtex" class="tint">
+  <div class="wrap">
+    <h2 class="section-title">BibTeX</h2>
+    <p class="section-lead">
+      If you find this work useful, please cite it as:
+    </p>
+<pre class="bibtex">@inproceedings{kim2026dobi,
+  author    = {Kim, Rachel and Qian, Xun and Yoon, Sang Ho},
+  title     = {DOBI: Dynamic Opportunistic Body Input via Spare Joint
+               Recruitment for Hands-Free XR},
+  booktitle = {The 39th Annual ACM Symposium on User Interface Software
+               and Technology (UIST '26)},
+  year      = {2026},
+  location  = {Detroit, MI, USA},
+  publisher = {Association for Computing Machinery},
+  address   = {New York, NY, USA},
+  isbn      = {979-8-4007-2856-3},
+  doi       = {10.1145/3830398.3830670},
+  url       = {https://doi.org/10.1145/3830398.3830670}
+}</pre>
+  </div>
+</section>
+
+<!-- ============================== FOOTER ============================== -->
+<footer>
+  <div class="wrap">
+    <p>
+      <a href="static/pdfs/DOBI.pdf">Paper</a> &middot;
+      <a href="https://hcitech.org/" target="_blank" rel="noopener">HCI Tech Lab, KAIST</a>
+    </p>
+    <p>
+      This website is licensed under a
+      <a href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons
+      Attribution-ShareAlike 4.0 International License</a>.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
