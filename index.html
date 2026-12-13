@@ -2,10 +2,95 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+  <title>DOBI: Dynamic Opportunistic Body Input via Spare Joint Recruitment for Hands-Free XR</title>
+  <link rel="canonical" href="https://dobi.hcitech.org/">
+  <meta name="description" content="DOBI lets people control XR interfaces when their hands are busy. Users look at a target and move an available joint to adjust it.">
+  <meta name="author" content="Rachel Kim, Xun Qian, Sang Ho Yoon">
+  <meta name="citation_title" content="DOBI: Dynamic Opportunistic Body Input via Spare Joint Recruitment for Hands-Free XR">
+  <meta name="citation_author" content="Kim, Rachel">
+  <meta name="citation_author" content="Qian, Xun">
+  <meta name="citation_author" content="Yoon, Sang Ho">
+  <meta name="citation_publication_date" content="2026/11">
+  <meta name="citation_conference_title" content="Proceedings of the 39th Annual ACM Symposium on User Interface Software and Technology">
+  <meta name="citation_doi" content="10.1145/3830398.3830670">
+  <meta name="citation_pdf_url" content="https://dobi.hcitech.org/paper-web.pdf">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="DOBI: Dynamic Opportunistic Body Input via Spare Joint Recruitment for Hands-Free XR">
+  <meta property="og:url" content="https://dobi.hcitech.org/">
+  <meta property="og:site_name" content="HCI Tech Lab">
+  <meta property="og:description" content="DOBI lets people control XR interfaces when their hands are busy. Users look at a target and move an available joint to adjust it.">
+  <meta property="og:image" content="https://hcitech.org/research/2026/UIST/dobi.png">
+  <meta property="og:image:width" content="1570">
+  <meta property="og:image:height" content="660">
+  <meta property="og:image:alt" content="DOBI: Dynamic Opportunistic Body Input via Spare Joint Recruitment for Hands-Free XR – research overview">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DOBI: Dynamic Opportunistic Body Input via Spare Joint Recruitment for Hands-Free XR">
+  <meta name="twitter:description" content="DOBI lets people control XR interfaces when their hands are busy. Users look at a target and move an available joint to adjust it.">
+  <meta name="twitter:image" content="https://hcitech.org/research/2026/UIST/dobi.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://dobi.hcitech.org/#article",
+  "url": "https://dobi.hcitech.org/",
+  "headline": "DOBI: Dynamic Opportunistic Body Input via Spare Joint Recruitment for Hands-Free XR",
+  "name": "DOBI: Dynamic Opportunistic Body Input via Spare Joint Recruitment for Hands-Free XR",
+  "description": "DOBI lets people control XR interfaces when their hands are busy. Users look at a target and move an available joint to adjust it.",
+  "image": "https://hcitech.org/research/2026/UIST/dobi.png",
+  "inLanguage": "en",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Rachel Kim"
+    },
+    {
+      "@type": "Person",
+      "name": "Xun Qian"
+    },
+    {
+      "@type": "Person",
+      "name": "Sang Ho Yoon",
+      "@id": "https://sanghoy.com/#person",
+      "url": "https://sanghoy.com/",
+      "sameAs": "https://orcid.org/0000-0002-3780-5350"
+    }
+  ],
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "Proceedings of the 39th Annual ACM Symposium on User Interface Software and Technology"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://dobi.hcitech.org/",
+    "publisher": {
+      "@type": "ResearchOrganization",
+      "@id": "https://hcitech.org/#lab",
+      "name": "HCI Tech Lab",
+      "url": "https://hcitech.org/"
+    }
+  },
+  "datePublished": "2026-11",
+  "sameAs": "https://doi.org/10.1145/3830398.3830670",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://dobi.hcitech.org/paper-web.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "video": {
+    "@type": "VideoObject",
+    "name": "DOBI: Dynamic Opportunistic Body Input via Spare Joint Recruitment for Hands-Free XR (UIST'26)",
+    "uploadDate": "2026-09-01T03:10:00-07:00",
+    "thumbnailUrl": "https://i.ytimg.com/vi/n3Bup454n5s/hqdefault.jpg",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/n3Bup454n5s?start=4",
+    "url": "https://www.youtube.com/watch?v=n3Bup454n5s",
+    "author": {
+      "@type": "Organization",
+      "name": "HCI Tech Lab"
+    }
+  }
+}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>DOBI: Dynamic Opportunistic Body Input for Hands-Free XR</title>
-<!-- HCI Tech Lab · Google Analytics 4 -->
 <script>
   if (location.hostname === 'dobi.hcitech.org') {
     const measurementId = 'G-L11CDKTS4E';
@@ -19,21 +104,11 @@
     document.head.appendChild(tag);
   }
 </script>
-<meta name="description" content="DOBI is a real-time XR interaction technique that redirects continuous UI control to whichever joint is free in the moment, using gaze targeting, a double-repetition trigger gesture, and runtime PCA-based axis extraction.">
-
-<!-- social preview -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="DOBI: Dynamic Opportunistic Body Input for Hands-Free XR">
-<meta property="og:description" content="An XR interaction technique that recruits whichever spare joint is free in the moment for continuous 1D control.">
-<meta property="og:image" content="static/images/teaser2.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DOBI: Dynamic Opportunistic Body Input for Hands-Free XR">
-<meta name="twitter:image" content="static/images/teaser2.png">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="static/css/index.css">
+
 </head>
 
 <body>
@@ -523,6 +598,7 @@
 </section>
 
 <!-- ============================== FOOTER ============================== -->
+<div role="navigation" aria-label="Related research" style="margin:1.5rem auto;text-align:center;line-height:1.8;padding:0 1rem"><a href="https://hcitech.org/publications">HCI Tech Lab publications</a> · <a href="paper-web.pdf">Compact PDF</a><br><small>Compact PDF with reduced image resolution · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></div>
 <footer>
   <div class="wrap">
     <p>
